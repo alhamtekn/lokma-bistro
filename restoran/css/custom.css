@@ -1,0 +1,87 @@
+/* =========================================================
+   Lokma Bistro - Marco şablonu üzerine özel stiller
+   Bu dosya main.css'ten SONRA yüklenir; şablonu ezmek için
+   şablonun dosyalarını değil bu dosyayı düzenle.
+   ========================================================= */
+
+:root {
+  --primary: #f42f2c;        /* Marco'nun vurgu rengi (kurumsal renge 9. günde karar verilecek) */
+  --dark: #222222;
+  --light: #f9f9ff;
+  --muted: #777777;
+}
+
+/* Metin logo (şablondaki logo.png yerine) */
+#logo .text-logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .02em;
+}
+#logo .text-logo span { color: var(--primary); }
+
+/* 9 menü öğesi 1200px altında tek satıra sığmıyor: şablonun mobil menüsüne
+   991px yerine 1199px'te geç. */
+@media (max-width: 1199px) {
+  #nav-menu-container { display: none; }
+  #mobile-nav-toggle { display: inline; color: #fff; }
+  .menu-title { display: inline-block; }
+}
+
+/* Alt menüden açılan sayfalarda üst menü öğesini de aktif göster */
+.nav-menu > li.parent-active > a { color: var(--primary); }
+
+/* Klavye kullanıcıları için görünür odak (erişilebilirlik) */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 2000;
+  background: var(--primary);
+  color: #fff;
+  padding: .5rem 1rem;
+}
+.skip-link:focus { left: 0; color: #fff; }
+
+/* Henüz doldurulmamış alanları geliştirme sırasında göstermek için */
+.todo-box {
+  border: 2px dashed var(--primary);
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+  background: #fff8f8;
+}
+
+/* Footer: iletişim ve tasarımcı listeleri (Marco'nun kırmızı footer zemininde beyaz) */
+.footer-area p,
+.footer-list li { color: #fff; }
+.footer-list { list-style: none; padding: 0; }
+.footer-list li { margin-bottom: .6rem; }
+.footer-list .fa { width: 20px; }
+.footer-list a { color: #fff; text-decoration: underline; }
+.footer-list a:hover { color: var(--dark); }
+
+/* Yukarı çık butonu */
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+  z-index: 1000;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }

@@ -1,0 +1,9 @@
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editör / araç ayarları
+.vscode/
+.claude/
+node_modules/
