@@ -26,19 +26,8 @@
 
   <main id="main">
     <!-- İSTER: En az 3 öğeli, otomatik ilerleyen ve tıklanabilir slider -> urun-detay.html?id=...
-         Gün 3'te bu banner, Marco'nun Owl Carousel'i ile slider'a dönüşecek. -->
-    <section class="banner-area" id="slider">
-      <div class="container">
-        <div class="row fullscreen align-items-center justify-content-between">
-          <div class="col-lg-12 banner-content">
-            <h6 class="text-white">Ateşten sofraya</h6>
-            <h1 class="text-white">Mevsimin En Taze Lezzetleri</h1>
-            <p class="text-white">Kahvaltıdan akşam yemeğine, yerel üreticilerden gelen malzemelerle hazırlanan tabaklar.</p>
-            <a href="menu.html?kategori=kahvalti" class="primary-btn text-uppercase">Menüyü İncele</a>
-          </div>
-        </div>
-      </div>
-    </section>
+         İçi boş: slaytları js/anasayfa.js, data.js'teki ürünlerden oluşturur. -->
+    <section class="hero-slider owl-carousel" id="slider" aria-label="Öne çıkan ürünler"></section>
     <!-- İSTER: En az 5 duyuru, tıklanınca modal, 'Daha Fazla' butonu -> duyurular.html -->
     <section class="section-gap" id="kampanyalar">
       <div class="container">
@@ -90,6 +79,9 @@
   <script src="js/isotope.pkgd.min.js"></script>
   <!-- layout.js, main.js'ten ÖNCE gelmeli (mobil menü header'dan kopyalanıyor) -->
   <script src="js/layout.js"></script>
+  <!-- Bizim veri ve ana sayfa kodlarımız -->
+  <script src="js/data.js"></script>
+  <script src="js/anasayfa.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
