@@ -50,5 +50,32 @@ function renderSlider() {
     dots: true                // alttaki noktalar
   });
 }
+  /* ---------- 2) Duyurular ----------
+   İSTER: En az 5 duyuru, yeniden eskiye sıralı. */
+function renderDuyurular() {
+  // 1) Sırala: [...DUYURULAR] bir KOPYA oluşturur; sort() asıl listeyi bozmasın
+  const sirali = [...DUYURULAR].sort((a, b) => b.tarih.localeCompare(a.tarih));
 
+  // 2) Kes: ilk 6 duyuru
+  const ilkAlti = sirali.slice(0, 6);
+
+  // 3) Dönüştür: her duyuru -> bir kart
+  const html = ilkAlti.map(d => `
+    <div class="col-lg-4 col-md-6 single-blog">
+      <div class="thumb">
+        <img class="img-fluid" src="${d.gorsel}" alt="${d.baslik}">
+      </div>
+      <p class="date">${formatTarih(d.tarih)}</p>
+      <h4>${d.baslik}</h4>
+      <p>
+        ${d.ozet} <p>
+      
+    </div>`).join("");
+
+  // 4) Yerleştir
+  document.getElementById("duyuru-listesi").innerHTML = html;
+
+  }
+
+renderDuyurular();
 renderSlider();

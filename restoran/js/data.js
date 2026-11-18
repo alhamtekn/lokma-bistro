@@ -127,7 +127,130 @@ const URUNLER = [
   }
 ];
 
+/* =========================================================
+   Duyurular / Kampanyalar / Etkinlikler
+   Bilerek tarih sırasına göre YAZILMADI: sıralamayı kod yapıyor
+   (sirali() fonksiyonu, js/duyurular.js). Admin panelinden eklenen
+   yeni duyuru da dizinin sonuna gelse bile en üstte görünecek.
+
+   Alanlar:
+     tarih  : "YIL-AY-GÜN" (ISO biçimi; bu biçimde metin sırası = tarih sırası)
+     tur    : "Kampanya" | "Duyuru" | "Etkinlik" (kartın etiketi)
+     ozet   : kartta görünen kısa metin
+     icerik : modalda görünen paragraflar (her eleman bir paragraf)
+   ========================================================= */
+
+const DUYURULAR = [
+  {
+    id: "hafta-sonu-kahvalti",
+    baslik: "Hafta Sonu Kahvaltısında %20 İndirim",
+    tarih: "2026-11-01",
+    tur: "Kampanya",
+    gorsel: "img/b2.jpg",
+    ozet: "Cumartesi ve pazar 09:00-12:00 arası serpme kahvaltıda %20 indirim.",
+    icerik: [
+      "Kasım ayı boyunca her cumartesi ve pazar 09:00-12:00 saatleri arasında serpme kahvaltımız %20 indirimli.",
+      "Kampanya tüm şubelerimizde geçerlidir; 4 kişi ve üzeri gruplar için rezervasyon yapmanızı öneririz.",
+      "Başka kampanyalarla birleştirilemez."
+    ]
+  },
+  {
+    id: "kartepe-subesi-acildi",
+    baslik: "Kartepe Şubemiz Açıldı",
+    tarih: "2026-10-15",
+    tur: "Duyuru",
+    gorsel: "img/g6.jpg",
+    ozet: "Üçüncü şubemiz, şömineli salonu ve dağ manzaralı terasıyla hizmetinizde.",
+    icerik: [
+      "Kartepe Şubemiz 120 kişilik şömineli salonu ve dağ manzaralı terasıyla misafirlerini ağırlamaya başladı.",
+      "Açılışa özel ilk ay boyunca tüm sıcak içecekler ikramımızdır.",
+      "Adres ve çalışma saatleri için Şubelerimiz menüsünden Kartepe Şubesi sayfasına göz atabilirsiniz."
+    ]
+  },
+  {
+    id: "cumhuriyet-bayrami-menusu",
+    baslik: "Cumhuriyet Bayramı'na Özel Menü",
+    tarih: "2026-10-25",
+    tur: "Etkinlik",
+    gorsel: "img/g1.jpg",
+    ozet: "29 Ekim'e özel 4 tabaklık tadım menüsü ve canlı müzik.",
+    icerik: [
+      "Cumhuriyetimizin 103. yılını kutlamak için 29 Ekim akşamı 4 tabaklık özel bir tadım menüsü hazırladık.",
+      "Akşam boyunca Umuttepe Şubemizde canlı müzik olacaktır. Yerler sınırlı olduğundan rezervasyon zorunludur."
+    ]
+  },
+  {
+    id: "ogrenci-indirimi",
+    baslik: "Öğrencilere %15 İndirim",
+    tarih: "2026-10-20",
+    tur: "Kampanya",
+    gorsel: "img/b1.jpg",
+    ozet: "Öğrenci kimliğini gösteren herkese hafta içi tüm menüde %15 indirim.",
+    icerik: [
+      "Pazartesi-cuma günleri, geçerli öğrenci kimliğini gösteren misafirlerimize tüm menüde %15 indirim uyguluyoruz.",
+      "İndirim, içecekler dahil tüm siparişlerde geçerlidir; paket serviste geçerli değildir."
+    ]
+  },
+  {
+    id: "kis-menusu",
+    baslik: "Kış Menümüz Yayında",
+    tarih: "2026-11-03",
+    tur: "Duyuru",
+    gorsel: "img/g4.jpg",
+    ozet: "Fırın kök sebzeler, ağır ateşte pişen etler ve sıcak tatlılarla yeni kış menüsü.",
+    icerik: [
+      "Mevsimin değişmesiyle menümüz de yenilendi: demi-glace soslu dana bonfile, fırın kök sebzeler ve sıcak tatlılar artık menüde.",
+      "Kış menüsünün tamamını Menümüz sayfasından inceleyebilirsiniz."
+    ]
+  },
+  {
+    id: "eksi-maya-atolyesi",
+    baslik: "Ekşi Maya Ekmek Atölyesi",
+    tarih: "2026-10-05",
+    tur: "Etkinlik",
+    gorsel: "img/b4.jpg",
+    ozet: "Şefimizle birlikte ekşi maya ekmek yapımını öğrenin, ekmeğinizi evinize götürün.",
+    icerik: [
+      "Her ayın ilk cumartesi günü 14:00-17:00 arasında şefimiz eşliğinde ekşi maya ekmek atölyesi düzenliyoruz.",
+      "Katılımcılar kendi maya başlangıçlarını ve pişirdikleri ekmeği evlerine götürür. Kontenjan 12 kişiyle sınırlıdır."
+    ]
+  },
+  {
+    id: "dogum-gunu-pastasi",
+    baslik: "Doğum Günü Pastası Bizden",
+    tarih: "2026-09-25",
+    tur: "Kampanya",
+    gorsel: "img/g2.jpg",
+    ozet: "Doğum gününüzü bizde kutlayın, 6 kişi ve üzeri rezervasyonlarda pasta ikramımız.",
+    icerik: [
+      "Doğum gününüzü Lokma Bistro'da kutlarsanız, 6 kişi ve üzeri rezervasyonlarda çilekli rulo pastamız ikramımızdır.",
+      "Rezervasyon sırasında not alanına doğum günü kutlaması olduğunu belirtmeniz yeterli."
+    ]
+  },
+  {
+    id: "steak-haftasi",
+    baslik: "Steak Haftası Başlıyor",
+    tarih: "2026-10-10",
+    tur: "Etkinlik",
+    gorsel: "img/b3.jpg",
+    ozet: "Bir hafta boyunca 21 gün dinlendirilmiş özel kesimler menüde.",
+    icerik: [
+      "10-17 Ekim tarihleri arasında kasabımızın seçtiği 21 gün dinlendirilmiş özel kesimleri ızgaramızda sunuyoruz.",
+      "Her steak, seçeceğiniz iki garnitür ve ev yapımı sosla servis edilir."
+    ]
+  }
+];
+
 // Fiyatı "1.250 ₺" biçiminde yazar (Türkçe sayı biçimi)
 function formatFiyat(tl) {
   return tl.toLocaleString("tr-TR") + " ₺";
 }
+
+function formatTarih(iso) {
+  return new Date(iso).toLocaleDateString("tr-TR",
+     { day: "numeric", month: "long", year: "numeric" 
+
+     }
+    );
+
+  }

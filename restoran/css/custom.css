@@ -5,7 +5,7 @@
    ========================================================= */
 
 :root {
-  --primary: #f42f2c;        /* Marco'nun vurgu rengi (kurumsal renge 9. günde karar verilecek) */
+  --primary: #8c0b09;        /* Marco'nun vurgu rengi (kurumsal renge 9. günde karar verilecek) */
   --dark: #222222;
   --light: #f9f9ff;
   --muted: #777777;
@@ -130,6 +130,13 @@ select:focus-visible, textarea:focus-visible {
 .hero-slider .owl-dot.active { background: var(--primary); }
 @media (max-width: 767px) {
   .hero-slider .owl-nav { display: none; } /* mobilde kaydırarak geçiliyor */
+}
+/* ---------- Duyuru kartları (js/anasayfa.js) ----------
+   Görseller farklı oranlarda (3:2 ve kare): hepsini 3:2 kutuya kırp ki kartlar eşit olsun */
+.single-blog .thumb img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
 /* Henüz doldurulmamış alanları geliştirme sırasında göstermek için */
