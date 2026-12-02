@@ -4,7 +4,7 @@
 - Sunumlar: 7-13 Aralık.
 - Yöntem: kodun büyük kısmını Claude yazar ve açıklar. Her gün bir kritik parça `TODO(ben)` olarak Ali'ye kalır (5-20 satır).
 
-Durum (1 Ara): iskelet, header/footer, slider ve ana sayfa duyuru kartları bitti (`d971f6a`).
+Durum (2 Ara): Gün 1-4 kodu bitti ve tarayıcıda doğrulandı. Ali'nin isteğiyle `TODO(ben)` parçaları da Claude tarafından yazıldı; öğrenme için `OGRENME-REHBERI.md`, rapor için `RAPOR-TASLAK.md` var. Kalan: Gün 5 (yayın, Drive, rapor, yükleme).
 
 ## Gün 1: 1 Ara, Pzt. Duyurular
 - [ ] Ortak duyuru kodu `js/duyuru.js`: kart üretme, sıralama, modal
