@@ -38,9 +38,21 @@
     </section>
     <section class="section-gap">
       <div class="container">
-        <div class="todo-box">
-          <strong>Gün 7 - İstatistik</strong><br>Sayaçlar + Chart.js grafikleri (kocaeli.edu.tr/rakamlarlakou yapısından ilham, veriler bize ait)
+        <div class="row d-flex justify-content-center">
+          <div class="menu-content pb-70 col-lg-8">
+            <div class="title text-center">
+              <h2 class="mb-10">Bir bakışta Lokma Bistro</h2>
+              <p>2019'dan bugüne büyümemizi rakamlarla izleyin. Grafiklerin üzerine gelerek ayrıntıları görebilirsiniz.</p>
+            </div>
+          </div>
         </div>
+        <!-- Sayaçlar ve grafikler js/rakamlarla.js ile üretilir -->
+        <div class="row" id="sayaclar"></div>
+      </div>
+    </section>
+    <section class="section-gap bg-light">
+      <div class="container">
+        <div class="row" id="grafikler"></div>
       </div>
     </section>
   </main>
@@ -62,6 +74,10 @@
   <script src="js/isotope.pkgd.min.js"></script>
   <!-- layout.js, main.js'ten ÖNCE gelmeli (mobil menü header'dan kopyalanıyor) -->
   <script src="js/layout.js"></script>
+  <!-- Chart.js: grafik kütüphanesi (CDN). Yüklenemezse veriler tablo olarak görünür. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/rakamlarla.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
