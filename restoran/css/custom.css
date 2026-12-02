@@ -168,6 +168,133 @@ select:focus-visible, textarea:focus-visible {
 .menu-area a.single-menu:focus { text-decoration: none; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, .08); }
 .menu-area a.single-menu p { color: var(--muted); }
 
+/* Duyuru modalındaki ek dosyalar */
+.duyuru-ekler-baslik { margin: 20px 0 10px; font-size: 1rem; }
+.duyuru-ekler { list-style: none; padding: 0; margin: 0; }
+.duyuru-ekler li { margin-bottom: 8px; }
+.duyuru-ekler a { color: var(--dark); font-weight: 500; }
+.duyuru-ekler .fa { color: var(--primary); width: 22px; font-size: 1.1rem; }
+
+/* ---------- Menü sayfası (js/urun.js) ---------- */
+.kategori-sekmeleri {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+.kategori-sekme {
+  padding: 10px 22px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  color: var(--dark);
+  font-weight: 500;
+  transition: all .2s;
+}
+.kategori-sekme span { color: var(--muted); font-weight: 300; }
+.kategori-sekme:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+.kategori-sekme.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.kategori-sekme.active span { color: #fff; }
+
+.urun-kart {
+  display: block;
+  height: 100%;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+  color: inherit;
+  transition: transform .2s, box-shadow .2s;
+}
+.urun-kart:hover, .urun-kart:focus {
+  color: inherit;
+  text-decoration: none;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .1);
+}
+.urun-kart-gorsel { overflow: hidden; }
+.urun-kart-gorsel img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .4s; }
+.urun-kart:hover .urun-kart-gorsel img { transform: scale(1.06); }
+.urun-kart-govde { padding: 20px; }
+.urun-kart-govde h4 { font-size: 1.05rem; margin-right: 10px; }
+.urun-fiyat { color: var(--primary); font-weight: 600; white-space: nowrap; }
+
+/* ---------- Ürün detay sayfası ---------- */
+.galeri-buyuk { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.galeri-kucukler { display: flex; gap: 10px; margin-top: 10px; }
+.galeri-kucuk { width: 90px; padding: 0; border: 3px solid transparent; border-radius: 8px; overflow: hidden; background: none; cursor: pointer; }
+.galeri-kucuk img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.galeri-kucuk.active { border-color: var(--primary); }
+.urun-bilgi h2 { margin: 6px 0 10px; }
+.urun-bilgi h5 { margin-top: 22px; margin-bottom: 10px; }
+.urun-detay-fiyat { font-size: 1.8rem; font-weight: 600; color: var(--primary); }
+.ozellik-tablosu th { width: 140px; font-weight: 500; color: var(--dark); }
+.etiket {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #f1f1f5;
+  color: var(--dark);
+  font-size: 13px;
+}
+.alerjenler .etiket { background: #fff1e0; color: #8a4b00; }
+.geri-link { display: inline-block; margin-left: 15px; color: var(--dark); }
+
+/* ---------- Şube sayfası ve iletişim ---------- */
+.sube-gorsel { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }
+.sube-bilgi, .sube-liste { list-style: none; padding: 0; margin-bottom: 25px; }
+.sube-bilgi li, .sube-liste li { margin-bottom: 10px; }
+.sube-bilgi .fa, .sube-liste .fa { width: 22px; color: var(--primary); }
+.harita { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; background: #eee; }
+.harita iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Hakkımızda ve Misyon-Vizyon ---------- */
+.ust-baslik { color: var(--primary); text-transform: uppercase; letter-spacing: .15em; font-size: 13px; margin-bottom: 8px; }
+.deger-kart, .mv-kart {
+  height: 100%;
+  padding: 30px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+}
+.deger-kart .lnr, .mv-kart .lnr { font-size: 2.2rem; color: var(--primary); display: block; margin-bottom: 15px; }
+.deger-kart h4 { margin-bottom: 10px; }
+.mv-kart h2 { margin-bottom: 15px; }
+
+/* ---------- Formlar ---------- */
+.lokma-form label, .form-etiket { font-weight: 500; color: var(--dark); }
+.lokma-form fieldset { border: 0; padding: 0; }
+.lokma-form legend { font-size: 1rem; margin-bottom: 8px; }
+.lokma-form .form-control { border-radius: 6px; }
+.lokma-form .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 .2rem rgba(244, 47, 44, .2); }
+.lokma-form .primary-btn { border: 0; margin-left: 0; cursor: pointer; }
+#form-sonuc:focus { outline: none; }
+#form-sonuc .primary-btn { margin-left: 0; }
+
+/* ---------- Rakamlarla (js/rakamlarla.js) ---------- */
+.sayac {
+  height: 100%;
+  padding: 25px 10px;
+  text-align: center;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+}
+.sayac .lnr { font-size: 2rem; color: var(--primary); }
+.sayac strong { display: block; margin: 8px 0 4px; font-size: 1.8rem; color: var(--dark); }
+.sayac span:last-child { font-size: 13px; }
+.grafik-kart { height: 100%; margin: 0; padding: 25px; border-radius: 10px; background: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, .06); }
+.grafik-kart h3 { font-size: 1.15rem; margin-bottom: 15px; }
+.grafik-tuval { position: relative; height: 300px; }
+.grafik-not { margin: 12px 0 0; font-size: 13px; }
+.grafik-kart summary { margin-top: 12px; cursor: pointer; color: var(--primary); font-weight: 500; }
+
+/* Hareket azaltma tercihi olan kullanıcılar için animasyonları kapat (erişilebilirlik) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
 /* Henüz doldurulmamış alanları geliştirme sırasında göstermek için */
 .todo-box {
   border: 2px dashed var(--primary);

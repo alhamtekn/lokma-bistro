@@ -38,9 +38,9 @@
     </section>
     <section class="section-gap">
       <div class="container">
-        <div class="todo-box">
-          <strong>Gün 4 - Ürün detay</strong><br>?id= ile seçilen ürünün görsel galerisi, açıklaması, özellikleri (içindekiler, kalori, alerjen) ve fiyatı
-        </div>
+        <!-- İSTER: ürün özellikleri, açıklaması, ücreti ve görselleri. js/urun.js (urunDetaySayfasi) -->
+        <div id="urun-detay"></div>
+        <div id="benzer-urunler" class="mt-5"></div>
       </div>
     </section>
   </main>
@@ -62,6 +62,9 @@
   <script src="js/isotope.pkgd.min.js"></script>
   <!-- layout.js, main.js'ten ÖNCE gelmeli (mobil menü header'dan kopyalanıyor) -->
   <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/urun.js"></script>
+  <script>urunDetaySayfasi();</script>
   <script src="js/main.js"></script>
 </body>
 </html>

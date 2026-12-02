@@ -38,9 +38,9 @@
     </section>
     <section class="section-gap">
       <div class="container">
-        <div class="todo-box">
-          <strong>Gün 4 - Dinamik menü</strong><br>Seçili kategorinin ürünleri data/urunler.json'dan listelenecek. Her kart -> urun-detay.html?id=...
-        </div>
+        <!-- İSTER: "Ürünlerimiz" alt menüsü. Sekmeler ve kartlar js/urun.js (menuSayfasi) ile üretilir. -->
+        <nav class="kategori-sekmeleri" id="kategori-sekmeleri" aria-label="Menü kategorileri"></nav>
+        <div class="row" id="urun-listesi"></div>
       </div>
     </section>
   </main>
@@ -62,13 +62,9 @@
   <script src="js/isotope.pkgd.min.js"></script>
   <!-- layout.js, main.js'ten ÖNCE gelmeli (mobil menü header'dan kopyalanıyor) -->
   <script src="js/layout.js"></script>
-  <script>
-    // Alt menüden gelen kategoriyi başlığa yaz
-    const kat = MENU_CATEGORIES.find(c => c.id === new URLSearchParams(location.search).get("kategori")) || MENU_CATEGORIES[0];
-    document.title = kat.title + " | Lokma Bistro";
-    document.getElementById("page-title").textContent = kat.title;
-    document.getElementById("page-crumb").textContent = "Menümüz / " + kat.title;
-  </script>
+  <script src="js/data.js"></script>
+  <script src="js/urun.js"></script>
+  <script>menuSayfasi();</script>
   <script src="js/main.js"></script>
 </body>
 </html>

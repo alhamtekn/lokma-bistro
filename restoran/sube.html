@@ -38,9 +38,8 @@
     </section>
     <section class="section-gap">
       <div class="container">
-        <div class="todo-box">
-          <strong>Gün 5 - Şube içeriği</strong><br>Şube fotoğrafları, adres, çalışma saatleri, kapasite, şubeye özel lezzetler
-        </div>
+        <!-- İSTER: "Birimlerimiz" alt menüsü. İçerik js/sube.js (subeSayfasi) ile data.js'teki SUBELER'den gelir. -->
+        <div id="sube-detay"></div>
       </div>
     </section>
   </main>
@@ -62,12 +61,10 @@
   <script src="js/isotope.pkgd.min.js"></script>
   <!-- layout.js, main.js'ten ÖNCE gelmeli (mobil menü header'dan kopyalanıyor) -->
   <script src="js/layout.js"></script>
-  <script>
-    const sube = BRANCHES.find(b => b.id === new URLSearchParams(location.search).get("id")) || BRANCHES[0];
-    document.title = sube.title + " | Lokma Bistro";
-    document.getElementById("page-title").textContent = sube.title;
-    document.getElementById("page-crumb").textContent = "Şubelerimiz / " + sube.title;
-  </script>
+  <script src="js/data.js"></script>
+  <script src="js/urun.js"></script>
+  <script src="js/sube.js"></script>
+  <script>subeSayfasi();</script>
   <script src="js/main.js"></script>
 </body>
 </html>
