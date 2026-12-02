@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yönetim Paneli | Lokma Bistro</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap">
+  <link rel="stylesheet" href="../css/font-awesome.min.css">
+  <link rel="stylesheet" href="../css/bootstrap.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- İSTER: içeriklerin sunucu kodu yazmadan yönetilebildiği arka yüz (admin) sayfası.
+       Kayıtlar tarayıcının localStorage'ında tutulur; site sayfaları data.js üzerinden okur. -->
+
+  <!-- 1) Giriş ekranı -->
+  <main id="giris-ekrani" class="giris">
+    <form id="giris-formu" class="giris-kart" novalidate>
+      <h1><span>Lokma</span> Bistro</h1>
+      <p class="text-muted mb-4">Yönetim Paneli</p>
+      <div class="form-group">
+        <label for="kullanici">Kullanıcı adı</label>
+        <input type="text" class="form-control" id="kullanici" autocomplete="username" required>
+      </div>
+      <div class="form-group">
+        <label for="sifre">Şifre</label>
+        <input type="password" class="form-control" id="sifre" autocomplete="current-password" required>
+      </div>
+      <div id="giris-hata" class="alert alert-danger d-none" role="alert">Kullanıcı adı veya şifre hatalı.</div>
+      <button type="submit" class="btn btn-lokma btn-block">Giriş Yap</button>
+      <p class="demo-not">Demo hesabı: <strong>admin</strong> / <strong>lokma2026</strong><br>
+        Sunucu olmadığı için bu giriş yalnızca gösterim amaçlıdır; gerçek bir sistemde doğrulama sunucuda yapılır.</p>
+      <a href="../index.html" class="d-block mt-3"><i class="fa fa-arrow-left" aria-hidden="true"></i> Siteye dön</a>
+    </form>
+  </main>
+
+  <!-- 2) Panel (giriş yapılınca görünür) -->
+  <div id="panel" class="d-none">
+    <header class="panel-ust">
+      <div class="container d-flex justify-content-between align-items-center">
+        <strong class="panel-logo"><span>Lokma</span> Bistro · Yönetim</strong>
+        <div>
+          <a href="../index.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light">Siteyi aç</a>
+          <button type="button" id="cikis" class="btn btn-sm btn-light">Çıkış</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container py-4">
+      <div class="row mb-4" id="ozet-kutulari"></div>
+
+      <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#sekme-duyuru" role="tab">Duyurular</a></li>
+        <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#sekme-urun" role="tab">Ürünler</a></li>
+        <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#sekme-mesaj" role="tab">Şikâyet / Öneri</a></li>
+        <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#sekme-rezervasyon" role="tab">Rezervasyonlar</a></li>
+      </ul>
+
+      <div class="tab-content panel-kart">
+        <!-- Duyurular -->
+        <section class="tab-pane fade show active" id="sekme-duyuru" role="tabpanel" aria-label="Duyurular">
+          <div class="row">
+            <div class="col-lg-5 mb-4">
+              <h2 class="panel-baslik">Yeni duyuru</h2>
+              <form id="duyuru-formu" novalidate>
+                <div class="form-group">
+                  <label for="d-baslik">Başlık</label>
+                  <input type="text" class="form-control" id="d-baslik" required maxlength="80">
+                  <div class="invalid-feedback">Başlık zorunlu.</div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="d-tur">Tür</label>
+                    <select class="form-control" id="d-tur">
+                      <option>Kampanya</option><option>Duyuru</option><option>Etkinlik</option>
+                    </select>
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="d-tarih">Tarih</label>
+                    <input type="date" class="form-control" id="d-tarih" required>
+                    <div class="invalid-feedback">Tarih zorunlu.</div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="d-ozet">Kısa özet <small>(kartta görünür)</small></label>
+                  <input type="text" class="form-control" id="d-ozet" required maxlength="140">
+                  <div class="invalid-feedback">Özet zorunlu.</div>
+                </div>
+                <div class="form-group">
+                  <label for="d-icerik">İçerik <small>(modalda görünür; paragrafları boş satırla ayırın)</small></label>
+                  <textarea class="form-control" id="d-icerik" rows="5" required></textarea>
+                  <div class="invalid-feedback">İçerik zorunlu.</div>
+                </div>
+                <div class="form-group">
+                  <label for="d-gorsel">Kapak resmi <small>(isteğe bağlı, en fazla 1 MB)</small></label>
+                  <input type="file" class="form-control-file" id="d-gorsel" accept="image/*">
+                </div>
+                <fieldset class="form-group">
+                  <legend>Ekler <small>(her biri en fazla 1 MB)</small></legend>
+                  <label for="d-pdf" class="mb-0"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF belgesi</label>
+                  <input type="file" class="form-control-file mb-2" id="d-pdf" accept="application/pdf,.pdf">
+                  <label for="d-word" class="mb-0"><i class="fa fa-file-word-o" aria-hidden="true"></i> Word belgesi</label>
+                  <input type="file" class="form-control-file mb-2" id="d-word" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                  <label for="d-resim" class="mb-0"><i class="fa fa-file-image-o" aria-hidden="true"></i> Resim</label>
+                  <input type="file" class="form-control-file" id="d-resim" accept="image/*">
+                </fieldset>
+                <button type="submit" class="btn btn-lokma">Duyuruyu yayınla</button>
+                <div class="panel-sonuc mt-3" aria-live="polite"></div>
+              </form>
+            </div>
+            <div class="col-lg-7">
+              <h2 class="panel-baslik">Tüm duyurular <small class="text-muted">(yeniden eskiye)</small></h2>
+              <div class="table-responsive"><table class="table table-sm table-hover" id="duyuru-tablosu"></table></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ürünler -->
+        <section class="tab-pane fade" id="sekme-urun" role="tabpanel" aria-label="Ürünler">
+          <div class="row">
+            <div class="col-lg-5 mb-4">
+              <h2 class="panel-baslik">Yeni ürün</h2>
+              <form id="urun-formu" novalidate>
+                <div class="form-group">
+                  <label for="u-ad">Ürün adı</label>
+                  <input type="text" class="form-control" id="u-ad" required maxlength="60">
+                  <div class="invalid-feedback">Ürün adı zorunlu.</div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="u-kategori">Kategori</label>
+                    <select class="form-control" id="u-kategori"></select>
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="u-fiyat">Fiyat (₺)</label>
+                    <input type="number" class="form-control" id="u-fiyat" min="1" step="1" required>
+                    <div class="invalid-feedback">Geçerli bir fiyat girin.</div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="u-kisa">Kısa açıklama</label>
+                  <input type="text" class="form-control" id="u-kisa" required maxlength="120">
+                  <div class="invalid-feedback">Kısa açıklama zorunlu.</div>
+                </div>
+                <div class="form-group">
+                  <label for="u-aciklama">Detaylı açıklama</label>
+                  <textarea class="form-control" id="u-aciklama" rows="3" required></textarea>
+                  <div class="invalid-feedback">Açıklama zorunlu.</div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-4"><label for="u-porsiyon">Porsiyon</label><input type="text" class="form-control" id="u-porsiyon"></div>
+                  <div class="form-group col-4"><label for="u-kalori">Kalori</label><input type="text" class="form-control" id="u-kalori"></div>
+                  <div class="form-group col-4"><label for="u-sure">Hazırlanma</label><input type="text" class="form-control" id="u-sure"></div>
+                </div>
+                <div class="form-group">
+                  <label for="u-icindekiler">İçindekiler <small>(virgülle ayırın)</small></label>
+                  <input type="text" class="form-control" id="u-icindekiler">
+                </div>
+                <div class="form-group">
+                  <label for="u-alerjen">Alerjenler <small>(virgülle ayırın)</small></label>
+                  <input type="text" class="form-control" id="u-alerjen">
+                </div>
+                <div class="form-group">
+                  <label for="u-gorsel">Ürün görselleri <small>(birden çok seçilebilir, her biri en fazla 1 MB)</small></label>
+                  <input type="file" class="form-control-file" id="u-gorsel" accept="image/*" multiple>
+                </div>
+                <div class="form-group form-check">
+                  <input type="checkbox" class="form-check-input" id="u-onecikan">
+                  <label class="form-check-label" for="u-onecikan">Ana sayfada "Öne Çıkan Lezzetler"de göster</label>
+                </div>
+                <button type="submit" class="btn btn-lokma">Ürünü ekle</button>
+                <div class="panel-sonuc mt-3" aria-live="polite"></div>
+              </form>
+            </div>
+            <div class="col-lg-7">
+              <h2 class="panel-baslik">Menüdeki ürünler</h2>
+              <div class="table-responsive"><table class="table table-sm table-hover" id="urun-tablosu"></table></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Şikâyet / öneri mesajları -->
+        <section class="tab-pane fade" id="sekme-mesaj" role="tabpanel" aria-label="Şikâyet ve öneriler">
+          <h2 class="panel-baslik">İletişim formundan gelenler</h2>
+          <div id="mesaj-listesi"></div>
+        </section>
+
+        <!-- Rezervasyonlar -->
+        <section class="tab-pane fade" id="sekme-rezervasyon" role="tabpanel" aria-label="Rezervasyonlar">
+          <h2 class="panel-baslik">Rezervasyon talepleri</h2>
+          <div class="table-responsive"><table class="table table-sm table-hover" id="rezervasyon-tablosu"></table></div>
+        </section>
+      </div>
+
+      <p class="text-muted small mt-4">
+        Panelden eklenen içerikler bu tarayıcının deposunda (localStorage) saklanır.
+        <button type="button" id="depo-temizle" class="btn btn-link btn-sm p-0 align-baseline">Panel verilerini temizle</button>
+      </p>
+    </main>
+  </div>
+
+  <script src="../js/vendor/jquery-2.2.4.min.js"></script>
+  <script src="../js/popper.min.js"></script>
+  <script src="../js/vendor/bootstrap.min.js"></script>
+  <!-- layout.js burada sadece SITE, MENU_CATEGORIES ve BRANCHES verileri için -->
+  <script src="../js/layout.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

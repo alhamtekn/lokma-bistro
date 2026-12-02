@@ -151,7 +151,8 @@ function renderFooter() {
             <p class="col-lg-8 col-md-6 footer-text m-0">
               &copy; ${year} ${SITE.name} ${SITE.nameAccent} | Tasarım: ${SITE.designer.name} |
               Şablon: <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a> &amp;
-              <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a>
+              <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a> |
+              <a href="admin/index.html">Yönetim Paneli</a>
             </p>
             <ul class="col-lg-4 col-md-6 social-icons text-right">${socials}</ul>
           </div>
@@ -169,6 +170,10 @@ function initToTop() {
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 }
 
-renderHeader();
-renderFooter();
-initToTop();
+// Yönetim paneli (admin/) bu dosyayı yalnızca SITE, MENU_CATEGORIES ve BRANCHES
+// verileri için yükler; orada header/footer kutusu yok, o yüzden çizme.
+if (document.getElementById("site-header")) {
+  renderHeader();
+  renderFooter();
+  initToTop();
+}
