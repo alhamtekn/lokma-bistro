@@ -1,0 +1,3 @@
+# PDF ikili dosyadır: Git satır sonlarını değiştirirse dosya bozulur
+*.pdf binary
+*.docx binary
