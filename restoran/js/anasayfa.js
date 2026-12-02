@@ -50,32 +50,56 @@ function renderSlider() {
     dots: true                // alttaki noktalar
   });
 }
-  /* ---------- 2) Duyurular ----------
-   İSTER: En az 5 duyuru, yeniden eskiye sıralı. */
+
+/* ---------- 2) Duyurular ----------
+   İSTER: En az 5 duyuru, yeniden eskiye sıralı, tıklanınca modal.
+   Senin yazdığın sırala -> kes -> map -> innerHTML mantığı aynen duruyor;
+   duyurular.html de kullanacağı için js/duyuru.js'e taşındı. */
 function renderDuyurular() {
-  // 1) Sırala: [...DUYURULAR] bir KOPYA oluşturur; sort() asıl listeyi bozmasın
-  const sirali = [...DUYURULAR].sort((a, b) => b.tarih.localeCompare(a.tarih));
+  duyurulariGoster("duyuru-listesi", 6);   // ana sayfada en yeni 6 duyuru
+  duyuruModaliKur();
+}
 
-  // 2) Kes: ilk 6 duyuru
-  const ilkAlti = sirali.slice(0, 6);
+/* ---------- 3) Öne Çıkan Lezzetler ----------
+   Marco'nun kendi "menu-area" bölümü: üstte kategori düğmeleri, altta ürünler.
+   Filtrelemeyi şablonun main.js'teki Isotope kodu yapıyor; biz sadece
+   HTML'i veriden üretiyoruz. (main.js bu bölümü id="menu" ile bulur.) */
+function renderOneCikanlar() {
+  const urunler = URUNLER.filter(u => u.oneCikan);
 
-  // 3) Dönüştür: her duyuru -> bir kart
-  const html = ilkAlti.map(d => `
-    <div class="col-lg-4 col-md-6 single-blog">
-      <div class="thumb">
-        <img class="img-fluid" src="${d.gorsel}" alt="${d.baslik}">
-      </div>
-      <p class="date">${formatTarih(d.tarih)}</p>
-      <h4>${d.baslik}</h4>
-      <p>
-        ${d.ozet} <p>
-      
+  // Sadece öne çıkan ürünü olan kategoriler için düğme göster
+  const kategoriler = MENU_CATEGORIES.filter(k => urunler.some(u => u.kategori === k.id));
+
+  // data-filter=".kahvalti": Isotope, sınıfı "kahvalti" olan kutuları gösterir
+  const dugmeler = [{ id: "*", title: "Tümü" }, ...kategoriler].map((k, i) => `
+    <li class="${i === 0 ? "active" : ""}" data-filter="${k.id === "*" ? "*" : "." + k.id}"
+        tabindex="0" role="button">${k.title}</li>`).join("");
+
+  const kartlar = urunler.map(u => `
+    <div class="col-md-6 all ${u.kategori}">
+      <a class="single-menu d-block" href="urun-detay.html?id=${u.id}">
+        <div class="title-wrap d-flex justify-content-between">
+          <h4>${u.ad}</h4>
+          <h4 class="price">${formatFiyat(u.fiyat)}</h4>
+        </div>
+        <p>${u.kisaAciklama}</p>
+      </a>
     </div>`).join("");
 
-  // 4) Yerleştir
-  document.getElementById("duyuru-listesi").innerHTML = html;
+  document.getElementById("one-cikan-filtre").innerHTML = dugmeler;
+  document.getElementById("one-cikan-liste").innerHTML = kartlar;
 
-  }
+  // Erişilebilirlik: şablonun düğmeleri sadece fareyle çalışıyor.
+  // Klavyede Enter veya Boşluk'a basılınca da tıklanmış gibi davransın.
+  $("#one-cikan-filtre").on("keydown", "li", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      $(this).trigger("click");
+    }
+  });
+}
 
+// Slider en sonda: Owl Carousel bir hata verirse diğer bölümler yine de oluşsun
 renderDuyurular();
+renderOneCikanlar();
 renderSlider();

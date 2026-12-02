@@ -38,9 +38,8 @@
     </section>
     <section class="section-gap">
       <div class="container">
-        <div class="todo-box">
-          <strong>Gün 4 - Tüm duyurular</strong><br>Tüm duyurular en yeniden en eskiye sıralı; her biri modal ile açılır
-        </div>
+        <!-- İSTER: tüm duyurular en yeniden en eskiye. Kartları js/duyuru.js üretir. -->
+        <div class="row" id="tum-duyurular"></div>
       </div>
     </section>
   </main>
@@ -62,6 +61,14 @@
   <script src="js/isotope.pkgd.min.js"></script>
   <!-- layout.js, main.js'ten ÖNCE gelmeli (mobil menü header'dan kopyalanıyor) -->
   <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/duyuru.js"></script>
+  <script>
+    duyurulariGoster("tum-duyurular");   // adet verilmedi: hepsi
+    duyuruModaliKur();
+    // Ana sayfadan "duyurular.html#kis-menusu" gibi bir linkle gelindiyse o duyuruyu aç
+    if (location.hash) duyuruAc(location.hash.slice(1));
+  </script>
   <script src="js/main.js"></script>
 </body>
 </html>

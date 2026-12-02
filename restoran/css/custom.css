@@ -139,6 +139,35 @@ select:focus-visible, textarea:focus-visible {
   object-fit: cover;
 }
 
+/* Kartın tamamı tıklanabilir bir link (js/duyuru.js) */
+.duyuru-kart { display: block; height: 100%; color: inherit; }
+.duyuru-kart:hover, .duyuru-kart:focus { color: inherit; text-decoration: none; }
+.single-blog .date { width: auto; display: inline-block; }   /* uzun tarihler taşmasın */
+.duyuru-tur {
+  display: block;
+  margin: 10px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.duyuru-devam { font-weight: 500; color: var(--primary); }
+.duyuru-kart:hover .duyuru-devam .lnr { margin-left: 4px; transition: margin .2s; }
+
+/* Duyuru modalı */
+#duyuru-modal .modal-title { color: var(--dark); }
+#duyuru-modal .modal-body img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+#duyuru-modal-gorsel[src=""] { display: none; }   /* görsel henüz atanmadıysa kırık ikon görünmesin */
+.duyuru-modal-tarih { color: var(--primary); font-weight: 500; }
+#duyuru-modal .modal-footer .primary-btn { margin: 0; }
+
+/* Öne Çıkan Lezzetler: Marco'nun menü kartları link olunca yazı rengi korunsun */
+.menu-area a.single-menu { color: inherit; transition: transform .2s, box-shadow .2s; }
+.menu-area a.single-menu:hover,
+.menu-area a.single-menu:focus { text-decoration: none; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, .08); }
+.menu-area a.single-menu p { color: var(--muted); }
+
 /* Henüz doldurulmamış alanları geliştirme sırasında göstermek için */
 .todo-box {
   border: 2px dashed var(--primary);

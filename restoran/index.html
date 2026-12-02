@@ -39,22 +39,25 @@
             </div>
           </div>
         </div>
-                <div class="row" id="duyuru-listesi"></div>
+        <div class="row" id="duyuru-listesi"></div>
         <div class="text-center mt-4"><a href="duyurular.html" class="primary-btn text-uppercase">Daha Fazla</a></div>
       </div>
     </section>
-    <section class="section-gap bg-light" id="one-cikanlar">
+    <!-- id="menu": şablonun main.js'i Isotope filtresini bu id'yi görünce başlatır -->
+    <section class="menu-area section-gap" id="menu" aria-labelledby="one-cikan-baslik">
       <div class="container">
         <div class="row d-flex justify-content-center">
           <div class="menu-content pb-70 col-lg-8">
             <div class="title text-center">
-              <h1 class="mb-10">Öne Çıkan Lezzetler</h1>
+              <h1 class="mb-10" id="one-cikan-baslik">Öne Çıkan Lezzetler</h1>
               <p>Şefimizin bu ay önerdikleri.</p>
             </div>
           </div>
         </div>
-        <div class="todo-box">
-          <strong>Gün 3</strong><br>Marco'nun filtreli menü bölümü (Isotope) ile öne çıkan ürünler
+        <!-- İçleri js/anasayfa.js (renderOneCikanlar) tarafından doldurulur -->
+        <ul class="filter-wrap filters col-lg-12 no-padding" id="one-cikan-filtre" aria-label="Kategoriye göre filtrele"></ul>
+        <div class="filters-content">
+          <div class="row grid" id="one-cikan-liste"></div>
         </div>
       </div>
     </section>
@@ -79,6 +82,7 @@
   <script src="js/layout.js"></script>
   <!-- Bizim veri ve ana sayfa kodlarımız -->
   <script src="js/data.js"></script>
+  <script src="js/duyuru.js"></script>
   <script src="js/anasayfa.js"></script>
   <script src="js/main.js"></script>
 </body>
