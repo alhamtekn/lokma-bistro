@@ -124,6 +124,96 @@ const URUNLER = [
     gorseller: ["img/g2.jpg"],
     slider: null,
     oneCikan: true
+  },
+  {
+    id: "firin-sutlac",
+    ad: "Fırın Sütlaç",
+    kategori: "tatli",
+    fiyat: 120,
+    kisaAciklama: "Taş fırında üstü kızartılmış, tarçınlı geleneksel sütlaç.",
+    aciklama: "Günlük sütle ağır ateşte pişirilen pirinç muhallebisi, toprak kaselerde taş fırına girer ve üstü kızarana kadar bekletilir. Soğuk servis edilir, isteğe göre tarçın ve fındıkla.",
+    ozellikler: {
+      porsiyon: "1 kase (200 g)",
+      kalori: "290 kcal",
+      hazirlanma: "Hazır",
+      icindekiler: ["Süt", "Pirinç", "Şeker", "Pirinç unu", "Tarçın"],
+      alerjenler: ["Süt ürünü"]
+    },
+    gorseller: ["img/urun/sutlac.svg"],
+    slider: null,
+    oneCikan: false
+  },
+  {
+    id: "ordek-gogsu",
+    ad: "Pancar Püreli Ördek Göğsü",
+    kategori: "ana-yemek",
+    fiyat: 560,
+    kisaAciklama: "Çıtır derili ördek göğsü, pancar püresi ve fırın havuç.",
+    aciklama: "Derisi çıtırlaşana kadar tavada pişirilen ördek göğsü; kremamsı pancar püresi, balla fırınlanmış bebek havuç ve taze fesleğenle. Şefimizin kış menüsü önerisi.",
+    ozellikler: {
+      porsiyon: "1 kişilik (250 g)",
+      kalori: "690 kcal",
+      hazirlanma: "25 dk",
+      icindekiler: ["Ördek göğsü", "Pancar", "Bebek havuç", "Bal", "Tereyağı", "Fesleğen"],
+      alerjenler: ["Süt ürünü"]
+    },
+    gorseller: ["img/g6.jpg"],
+    slider: null,
+    oneCikan: false
+  },
+  {
+    id: "kozlenmis-sebze-sandvic",
+    ad: "Közlenmiş Sebzeli Köy Sandviçi",
+    kategori: "kahvalti",
+    fiyat: 185,
+    kisaAciklama: "Odun fırını köy ekmeği, közlenmiş biber, roka ve kaşar.",
+    aciklama: "Sabah fırından çıkan köy ekmeği; közlenmiş kırmızı biber, roka, ince dilim kaşar ve ev yapımı biber ezmesiyle. Kahvaltıda ya da hafif bir öğle yemeği olarak.",
+    ozellikler: {
+      porsiyon: "1 adet",
+      kalori: "520 kcal",
+      hazirlanma: "8 dk",
+      icindekiler: ["Köy ekmeği", "Közlenmiş biber", "Roka", "Kaşar", "Biber ezmesi"],
+      alerjenler: ["Gluten", "Süt ürünü"]
+    },
+    gorseller: ["img/about/s1.jpg"],
+    slider: null,
+    oneCikan: false
+  },
+  {
+    id: "turk-kahvesi",
+    ad: "Közde Türk Kahvesi",
+    kategori: "icecek",
+    fiyat: 75,
+    kisaAciklama: "Kum ocağında pişen bol köpüklü Türk kahvesi ve lokum.",
+    aciklama: "Taze çekilmiş kahve, bakır cezvede kum ocağında yavaşça pişirilir. Yanında bir bardak su ve ev yapımı güllü lokumla servis edilir.",
+    ozellikler: {
+      porsiyon: "1 fincan",
+      kalori: "15 kcal (şekersiz)",
+      hazirlanma: "7 dk",
+      icindekiler: ["Türk kahvesi", "Su", "İsteğe göre şeker"],
+      alerjenler: []
+    },
+    gorseller: ["img/urun/turk-kahvesi.svg"],
+    slider: null,
+    oneCikan: true
+  },
+  {
+    id: "ev-limonatasi",
+    ad: "Ev Yapımı Naneli Limonata",
+    kategori: "icecek",
+    fiyat: 90,
+    kisaAciklama: "Taze sıkılmış limon, nane ve az şekerle soğuk limonata.",
+    aciklama: "Günlük sıkılan limonlar, taze nane ve az miktarda şekerle hazırlanır; buzla servis edilir. Katkı maddesi içermez.",
+    ozellikler: {
+      porsiyon: "400 ml",
+      kalori: "120 kcal",
+      hazirlanma: "3 dk",
+      icindekiler: ["Limon", "Nane", "Şeker", "Su", "Buz"],
+      alerjenler: []
+    },
+    gorseller: ["img/urun/limonata.svg"],
+    slider: null,
+    oneCikan: false
   }
 ];
 
@@ -138,6 +228,9 @@ const URUNLER = [
      tur    : "Kampanya" | "Duyuru" | "Etkinlik" (kartın etiketi)
      ozet   : kartta görünen kısa metin
      icerik : modalda görünen paragraflar (her eleman bir paragraf)
+     ekler  : (isteğe bağlı) modalda indirilebilen dosyalar
+              [{ ad, tur: "pdf" | "word" | "resim", url }]
+              Admin panelinden eklenen dosyalarda url, dosyanın kendisidir (data URL).
    ========================================================= */
 
 const DUYURULAR = [
@@ -201,6 +294,9 @@ const DUYURULAR = [
     icerik: [
       "Mevsimin değişmesiyle menümüz de yenilendi: demi-glace soslu dana bonfile, fırın kök sebzeler ve sıcak tatlılar artık menüde.",
       "Kış menüsünün tamamını Menümüz sayfasından inceleyebilirsiniz."
+    ],
+    ekler: [
+      { ad: "Kış Menüsü 2026", tur: "pdf", url: "data/kis-menusu.pdf" }
     ]
   },
   {
@@ -241,16 +337,99 @@ const DUYURULAR = [
   }
 ];
 
+/* =========================================================
+   Şubeler (isterdeki "Birimlerimiz"). Anahtarlar layout.js'teki
+   BRANCHES id'leriyle aynı: sube.html?id=kartepe -> SUBELER.kartepe
+   ========================================================= */
+const SUBELER = {
+  "umuttepe": {
+    adres: "Kabaoğlu Mah. Baki Komsuoğlu Bulvarı No: 12, Umuttepe, İzmit / Kocaeli",
+    telefon: "+90 262 555 12 34",
+    acilisYili: 2019,
+    kapasite: 120,
+    gorsel: "img/hero-bg.jpg",
+    aciklama: "İlk şubemiz. Üniversite kampüsüne yürüme mesafesinde; öğrencilerin ve akademisyenlerin buluşma noktası. Geniş bahçesi ve uzun çalışma saatleriyle sabah kahvaltısından gece kahvesine kadar açık.",
+    ozellikler: ["Bahçe oturma alanı", "Ücretsiz Wi-Fi", "Öğrenci indirimi", "Engelli erişimine uygun giriş"],
+    ozelLezzet: "akdeniz-salatasi",
+    haritaSorgu: "Kocaeli Üniversitesi Umuttepe Yerleşkesi"
+  },
+  "izmit-merkez": {
+    adres: "Ömerağa Mah. Alemdar Cad. No: 8, İzmit / Kocaeli",
+    telefon: "+90 262 555 12 35",
+    acilisYili: 2022,
+    kapasite: 80,
+    gorsel: "img/reservation-bg.jpg",
+    aciklama: "Şehrin kalbinde, Saat Kulesi'ne birkaç adım uzaklıkta. Odun fırınımız bu şubede; pizzalarımız ve ekşi maya ekmeklerimiz burada pişiyor.",
+    ozellikler: ["Odun fırını", "İş yemeği menüsü", "Paket servis", "Engelli erişimine uygun giriş"],
+    ozelLezzet: "kozde-tavuklu-pizza",
+    haritaSorgu: "İzmit Saat Kulesi"
+  },
+  "kartepe": {
+    adres: "Maşukiye Mah. Şelale Cad. No: 21, Kartepe / Kocaeli",
+    telefon: "+90 262 555 12 36",
+    acilisYili: 2026,
+    kapasite: 150,
+    gorsel: "img/top-banner.jpg",
+    aciklama: "En yeni şubemiz. Şömineli kış salonu ve dağ manzaralı terasıyla hafta sonu kahvaltıları ve kalabalık aile yemekleri için tasarlandı.",
+    ozellikler: ["Şömineli salon", "Dağ manzaralı teras", "Çocuk oyun alanı", "Ücretsiz otopark"],
+    ozelLezzet: "ordek-gogsu",
+    haritaSorgu: "Maşukiye Kartepe Kocaeli"
+  }
+};
+
+/* =========================================================
+   Yönetim paneli verileri (localStorage)
+   Sunucu olmadığı için admin panelinden eklenen duyuru ve ürünler,
+   formlardan gelen mesaj ve rezervasyonlar tarayıcının kendi
+   deposunda (localStorage) JSON metni olarak saklanır.
+   ========================================================= */
+const DEPO = {
+  // Listeyi okur; anahtar yoksa ya da veri bozuksa boş liste döner
+  oku(anahtar) {
+    try {
+      return JSON.parse(localStorage.getItem(anahtar)) || [];
+    } catch (e) {
+      return [];
+    }
+  },
+  // Listeyi yazar. Depo doluysa (yaklaşık 5 MB) hata fırlatır; çağıran yakalamalı.
+  yaz(anahtar, liste) {
+    localStorage.setItem(anahtar, JSON.stringify(liste));
+  },
+  // Listenin sonuna bir kayıt ekler
+  ekle(anahtar, kayit) {
+    const liste = DEPO.oku(anahtar);
+    liste.push(kayit);
+    DEPO.yaz(anahtar, liste);
+  }
+};
+
+// Admin panelinden eklenenleri sitenin verisine kat: sayfalar fark görmeden gösterir
+DUYURULAR.push(...DEPO.oku("lokma-duyurular"));
+URUNLER.push(...DEPO.oku("lokma-urunler"));
+
 // Fiyatı "1.250 ₺" biçiminde yazar (Türkçe sayı biçimi)
 function formatFiyat(tl) {
-  return tl.toLocaleString("tr-TR") + " ₺";
+  return Number(tl).toLocaleString("tr-TR") + " ₺";
 }
 
+// "2026-11-01" -> "1 Kasım 2026"
 function formatTarih(iso) {
-  return new Date(iso).toLocaleDateString("tr-TR",
-     { day: "numeric", month: "long", year: "numeric" 
+  return new Date(iso).toLocaleDateString("tr-TR", {
+    day: "numeric", month: "long", year: "numeric"
+  });
+}
 
-     }
-    );
+// Kullanıcının yazdığı metni HTML'e güvenle koymak için özel karakterleri kaçırır.
+// Örn. bir mesajda "<script>" yazılırsa kod olarak değil, düz yazı olarak görünür.
+function guvenliMetin(metin) {
+  return String(metin ?? "").replace(/[&<>"']/g, k => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[k]);
+}
 
-  }
+// Kategori id'sinden okunur adı bulur: "ana-yemek" -> "Ana Yemekler"
+function kategoriAdi(id) {
+  const k = MENU_CATEGORIES.find(c => c.id === id);
+  return k ? k.title : id;
+}
