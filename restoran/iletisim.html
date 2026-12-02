@@ -39,15 +39,53 @@
     <section class="section-gap">
       <div class="container">
         <div class="row">
-          <div class="col-lg-6 mb-4">
-        <div class="todo-box">
-          <strong>Gün 6 - Google Harita</strong><br>Konum işaretli Google Maps iframe
-        </div>
+          <div class="col-lg-6 mb-5">
+            <h2 class="mb-3">Bize Ulaşın</h2>
+            <ul class="sube-bilgi" id="iletisim-bilgi"></ul>
+            <!-- İSTER: Google Haritalar'da işaretli konum. API anahtarı gerektirmeyen "embed" adresi. -->
+            <div class="harita">
+              <iframe src="https://maps.google.com/maps?q=Kocaeli%20%C3%9Cniversitesi%20Umuttepe%20Yerle%C5%9Fkesi&amp;z=15&amp;output=embed"
+                      title="Lokma Bistro Umuttepe konumu - Google Haritalar" loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="mt-2"><small>Diğer şubelerimizin konumları için <a href="sube.html?id=izmit-merkez">İzmit Merkez</a> ve <a href="sube.html?id=kartepe">Kartepe</a> sayfalarına bakabilirsiniz.</small></p>
           </div>
-          <div class="col-lg-6 mb-4">
-        <div class="todo-box">
-          <strong>Gün 6 - Şikayet/Öneri formu</strong><br>Başlık + içerik + e-posta; müşteri ilişkileri temsilcisine e-posta mantığı
-        </div>
+          <div class="col-lg-6 mb-5">
+            <h2 class="mb-3">Şikâyet ve Öneri Formu</h2>
+            <p>Mesajınız müşteri ilişkileri temsilcimize (<strong id="crm-eposta"></strong>) e-posta ile iletilir ve 48 saat içinde yanıtlanır.</p>
+            <!-- novalidate: tarayıcının kendi balonları yerine Bootstrap uyarıları görünsün -->
+            <form id="iletisim-formu" class="lokma-form" novalidate>
+              <fieldset class="form-group">
+                <legend class="form-etiket">Mesaj türü</legend>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="tur" id="tur-sikayet" value="Şikâyet" required><label class="form-check-label" for="tur-sikayet">Şikâyet</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="tur" id="tur-oneri" value="Öneri" checked><label class="form-check-label" for="tur-oneri">Öneri</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="tur" id="tur-tesekkur" value="Teşekkür"><label class="form-check-label" for="tur-tesekkur">Teşekkür</label></div>
+              </fieldset>
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="ad">Adınız Soyadınız</label>
+                  <input type="text" class="form-control" id="ad" name="ad" required minlength="3" autocomplete="name">
+                  <div class="invalid-feedback">Adınızı yazın (en az 3 harf).</div>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="eposta">E-posta adresiniz</label>
+                  <input type="email" class="form-control" id="eposta" name="eposta" required autocomplete="email">
+                  <div class="invalid-feedback">Geçerli bir e-posta adresi yazın.</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="baslik">Başlık</label>
+                <input type="text" class="form-control" id="baslik" name="baslik" required minlength="5" maxlength="100">
+                <div class="invalid-feedback">Kısa bir başlık yazın (en az 5 karakter).</div>
+              </div>
+              <div class="form-group">
+                <label for="icerik">Mesajınız</label>
+                <textarea class="form-control" id="icerik" name="icerik" rows="6" required minlength="20" maxlength="2000"></textarea>
+                <div class="invalid-feedback">Mesajınızı yazın (en az 20 karakter).</div>
+              </div>
+              <button type="submit" class="primary-btn text-uppercase">Gönder</button>
+            </form>
+            <div id="form-sonuc" class="mt-4" tabindex="-1" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -71,6 +109,16 @@
   <script src="js/isotope.pkgd.min.js"></script>
   <!-- layout.js, main.js'ten ÖNCE gelmeli (mobil menü header'dan kopyalanıyor) -->
   <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/formlar.js"></script>
+  <script>
+    // İletişim bilgileri tek yerden (layout.js -> SITE) gelir
+    document.getElementById("iletisim-bilgi").innerHTML = `
+      <li><i class="fa fa-map-marker" aria-hidden="true"></i> ${SITE.address}</li>
+      <li><i class="fa fa-phone" aria-hidden="true"></i> <a href="tel:${SITE.phone.replace(/\s/g, "")}">${SITE.phone}</a></li>
+      <li><i class="fa fa-envelope" aria-hidden="true"></i> <a href="mailto:${SITE.email}">${SITE.email}</a></li>`;
+    iletisimFormu();
+  </script>
   <script src="js/main.js"></script>
 </body>
 </html>

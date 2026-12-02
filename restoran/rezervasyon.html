@@ -38,8 +38,66 @@
     </section>
     <section class="section-gap bg-light">
       <div class="container">
-        <div class="todo-box">
-          <strong>Gün 5 - Rezervasyon formu</strong><br>Şube, tarih, saat, kişi sayısı, ad, telefon, not + doğrulama
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <h2 class="mb-2">Masanızı Ayırtın</h2>
+            <p class="mb-4">Formu doldurun, rezervasyonunuzu onaylamak için sizi arayalım. 8 kişiden kalabalık gruplar için lütfen şubemizi arayın.</p>
+            <!-- novalidate: tarayıcının kendi balonları yerine Bootstrap uyarıları görünsün (js/formlar.js) -->
+            <form id="rezervasyon-formu" class="lokma-form" novalidate>
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="sube">Şube</label>
+                  <select class="form-control" id="sube" name="sube" required></select>
+                  <div class="invalid-feedback">Bir şube seçin.</div>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="kisi">Kişi sayısı</label>
+                  <input type="number" class="form-control" id="kisi" name="kisi" min="1" max="8" value="2" required>
+                  <div class="invalid-feedback">1 ile 8 arasında bir sayı yazın.</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="tarih">Tarih</label>
+                  <input type="date" class="form-control" id="tarih" name="tarih" required>
+                  <div class="invalid-feedback">Bugünden itibaren 60 gün içinde bir tarih seçin.</div>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="saat">Saat</label>
+                  <select class="form-control" id="saat" name="saat" required></select>
+                  <div class="invalid-feedback">Bir saat seçin.</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="ad">Adınız Soyadınız</label>
+                  <input type="text" class="form-control" id="ad" name="ad" required minlength="3" autocomplete="name">
+                  <div class="invalid-feedback">Adınızı yazın (en az 3 harf).</div>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="telefon">Telefon</label>
+                  <input type="tel" class="form-control" id="telefon" name="telefon" required placeholder="05xx xxx xx xx" autocomplete="tel">
+                  <div class="invalid-feedback">Telefonu 05xx xxx xx xx biçiminde yazın.</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="eposta">E-posta</label>
+                <input type="email" class="form-control" id="eposta" name="eposta" required autocomplete="email">
+                <div class="invalid-feedback">Geçerli bir e-posta adresi yazın.</div>
+              </div>
+              <div class="form-group">
+                <label for="not">Notunuz <small>(isteğe bağlı: doğum günü, alerji, mama sandalyesi...)</small></label>
+                <textarea class="form-control" id="not" name="not" rows="3" maxlength="500"></textarea>
+              </div>
+              <div class="form-group form-check">
+                <input type="checkbox" class="form-check-input" id="kvkk" name="kvkk" required>
+                <label class="form-check-label" for="kvkk">Rezervasyonum için iletişim bilgilerimin kullanılmasını kabul ediyorum.</label>
+                <div class="invalid-feedback">Devam etmek için onay vermelisiniz.</div>
+              </div>
+              <button type="submit" class="primary-btn text-uppercase">Rezervasyon Yap</button>
+            </form>
+            <div id="form-sonuc" class="mt-4" tabindex="-1" aria-live="polite"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -62,6 +120,9 @@
   <script src="js/isotope.pkgd.min.js"></script>
   <!-- layout.js, main.js'ten ÖNCE gelmeli (mobil menü header'dan kopyalanıyor) -->
   <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/formlar.js"></script>
+  <script>rezervasyonFormu();</script>
   <script src="js/main.js"></script>
 </body>
 </html>
