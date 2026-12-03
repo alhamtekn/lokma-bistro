@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rezervasyon | Lokma Bistro</title>
+  <meta name="description" content="Lokma Bistro - restoran, kafe ve online rezervasyon">
+
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap">
+  <!-- Marco şablonunun stilleri -->
+  <link rel="stylesheet" href="css/linearicons.css">
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <link rel="stylesheet" href="css/magnific-popup.css">
+  <link rel="stylesheet" href="css/jquery-ui.css">
+  <link rel="stylesheet" href="css/nice-select.css">
+  <link rel="stylesheet" href="css/animate.min.css">
+  <link rel="stylesheet" href="css/owl.carousel.css">
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Bizim özelleştirmelerimiz: her zaman en sonda kalmalı -->
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body data-page="rezervasyon">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="about-banner relative">
+      <div class="overlay overlay-bg"></div>
+      <div class="container">
+        <div class="row d-flex align-items-center justify-content-center">
+          <div class="about-content col-lg-12">
+            <h1 class="text-white" id="page-title">Rezervasyon</h1>
+            <p class="text-white link-nav"><a href="index.html">Ana Sayfa</a> <span class="lnr lnr-arrow-right"></span> <span id="page-crumb">Rezervasyon</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section-gap bg-light">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <h2 class="mb-2">Masanızı Ayırtın</h2>
+            <p class="mb-4">Formu doldurun, rezervasyonunuzu onaylamak için sizi arayalım. 8 kişiden kalabalık gruplar için lütfen şubemizi arayın.</p>
+            <!-- novalidate: tarayıcının kendi balonları yerine Bootstrap uyarıları görünsün (js/formlar.js) -->
+            <form id="rezervasyon-formu" class="lokma-form" novalidate>
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="sube">Şube</label>
+                  <select class="form-control" id="sube" name="sube" required></select>
+                  <div class="invalid-feedback">Bir şube seçin.</div>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="kisi">Kişi sayısı</label>
+                  <input type="number" class="form-control" id="kisi" name="kisi" min="1" max="8" value="2" required>
+                  <div class="invalid-feedback">1 ile 8 arasında bir sayı yazın.</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="tarih">Tarih</label>
+                  <input type="date" class="form-control" id="tarih" name="tarih" required>
+                  <div class="invalid-feedback">Bugünden itibaren 60 gün içinde bir tarih seçin.</div>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="saat">Saat</label>
+                  <select class="form-control" id="saat" name="saat" required></select>
+                  <div class="invalid-feedback">Bir saat seçin.</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="ad">Adınız Soyadınız</label>
+                  <input type="text" class="form-control" id="ad" name="ad" required minlength="3" autocomplete="name">
+                  <div class="invalid-feedback">Adınızı yazın (en az 3 harf).</div>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="telefon">Telefon</label>
+                  <input type="tel" class="form-control" id="telefon" name="telefon" required placeholder="05xx xxx xx xx" autocomplete="tel">
+                  <div class="invalid-feedback">Telefonu 05xx xxx xx xx biçiminde yazın.</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="eposta">E-posta</label>
+                <input type="email" class="form-control" id="eposta" name="eposta" required autocomplete="email">
+                <div class="invalid-feedback">Geçerli bir e-posta adresi yazın.</div>
+              </div>
+              <div class="form-group">
+                <label for="not">Notunuz <small>(isteğe bağlı: doğum günü, alerji, mama sandalyesi...)</small></label>
+                <textarea class="form-control" id="not" name="not" rows="3" maxlength="500"></textarea>
+              </div>
+              <div class="form-group form-check">
+                <input type="checkbox" class="form-check-input" id="kvkk" name="kvkk" required>
+                <label class="form-check-label" for="kvkk">Rezervasyonum için iletişim bilgilerimin kullanılmasını kabul ediyorum.</label>
+                <div class="invalid-feedback">Devam etmek için onay vermelisiniz.</div>
+              </div>
+              <button type="submit" class="primary-btn text-uppercase">Rezervasyon Yap</button>
+            </form>
+            <div id="form-sonuc" class="mt-4" tabindex="-1" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Marco şablonunun scriptleri (Google Maps API satırı çıkarıldı; harita iframe ile eklenecek) -->
+  <script src="js/vendor/jquery-2.2.4.min.js"></script>
+  <script src="js/popper.min.js"></script>
+  <script src="js/vendor/bootstrap.min.js"></script>
+  <script src="js/jquery-ui.js"></script>
+  <script src="js/easing.min.js"></script>
+  <script src="js/hoverIntent.js"></script>
+  <script src="js/superfish.min.js"></script>
+  <script src="js/jquery.ajaxchimp.min.js"></script>
+  <script src="js/jquery.magnific-popup.min.js"></script>
+  <script src="js/jquery.nice-select.min.js"></script>
+  <script src="js/owl.carousel.min.js"></script>
+  <script src="js/isotope.pkgd.min.js"></script>
+  <!-- layout.js, main.js'ten ÖNCE gelmeli (mobil menü header'dan kopyalanıyor) -->
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/formlar.js"></script>
+  <script>rezervasyonFormu();</script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İletişim | Lokma Bistro</title>
+  <meta name="description" content="Lokma Bistro - restoran, kafe ve online rezervasyon">
+
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap">
+  <!-- Marco şablonunun stilleri -->
+  <link rel="stylesheet" href="css/linearicons.css">
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <link rel="stylesheet" href="css/magnific-popup.css">
+  <link rel="stylesheet" href="css/jquery-ui.css">
+  <link rel="stylesheet" href="css/nice-select.css">
+  <link rel="stylesheet" href="css/animate.min.css">
+  <link rel="stylesheet" href="css/owl.carousel.css">
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Bizim özelleştirmelerimiz: her zaman en sonda kalmalı -->
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body data-page="iletisim">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="about-banner relative">
+      <div class="overlay overlay-bg"></div>
+      <div class="container">
+        <div class="row d-flex align-items-center justify-content-center">
+          <div class="about-content col-lg-12">
+            <h1 class="text-white" id="page-title">İletişim</h1>
+            <p class="text-white link-nav"><a href="index.html">Ana Sayfa</a> <span class="lnr lnr-arrow-right"></span> <span id="page-crumb">İletişim</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section-gap">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 mb-5">
+            <h2 class="mb-3">Bize Ulaşın</h2>
+            <ul class="sube-bilgi" id="iletisim-bilgi"></ul>
+            <!-- İSTER: Google Haritalar'da işaretli konum. API anahtarı gerektirmeyen "embed" adresi. -->
+            <div class="harita">
+              <iframe src="https://maps.google.com/maps?q=Kocaeli%20%C3%9Cniversitesi%20Umuttepe%20Yerle%C5%9Fkesi&amp;z=15&amp;output=embed"
+                      title="Lokma Bistro Umuttepe konumu - Google Haritalar" loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="mt-2"><small>Diğer şubelerimizin konumları için <a href="sube.html?id=izmit-merkez">İzmit Merkez</a> ve <a href="sube.html?id=kartepe">Kartepe</a> sayfalarına bakabilirsiniz.</small></p>
+          </div>
+          <div class="col-lg-6 mb-5">
+            <h2 class="mb-3">Şikâyet ve Öneri Formu</h2>
+            <p>Mesajınız müşteri ilişkileri temsilcimize (<strong id="crm-eposta"></strong>) e-posta ile iletilir ve 48 saat içinde yanıtlanır.</p>
+            <!-- novalidate: tarayıcının kendi balonları yerine Bootstrap uyarıları görünsün -->
+            <form id="iletisim-formu" class="lokma-form" novalidate>
+              <fieldset class="form-group">
+                <legend class="form-etiket">Mesaj türü</legend>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="tur" id="tur-sikayet" value="Şikâyet" required><label class="form-check-label" for="tur-sikayet">Şikâyet</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="tur" id="tur-oneri" value="Öneri" checked><label class="form-check-label" for="tur-oneri">Öneri</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="tur" id="tur-tesekkur" value="Teşekkür"><label class="form-check-label" for="tur-tesekkur">Teşekkür</label></div>
+              </fieldset>
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="ad">Adınız Soyadınız</label>
+                  <input type="text" class="form-control" id="ad" name="ad" required minlength="3" autocomplete="name">
+                  <div class="invalid-feedback">Adınızı yazın (en az 3 harf).</div>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="eposta">E-posta adresiniz</label>
+                  <input type="email" class="form-control" id="eposta" name="eposta" required autocomplete="email">
+                  <div class="invalid-feedback">Geçerli bir e-posta adresi yazın.</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="baslik">Başlık</label>
+                <input type="text" class="form-control" id="baslik" name="baslik" required minlength="5" maxlength="100">
+                <div class="invalid-feedback">Kısa bir başlık yazın (en az 5 karakter).</div>
+              </div>
+              <div class="form-group">
+                <label for="icerik">Mesajınız</label>
+                <textarea class="form-control" id="icerik" name="icerik" rows="6" required minlength="20" maxlength="2000"></textarea>
+                <div class="invalid-feedback">Mesajınızı yazın (en az 20 karakter).</div>
+              </div>
+              <button type="submit" class="primary-btn text-uppercase">Gönder</button>
+            </form>
+            <div id="form-sonuc" class="mt-4" tabindex="-1" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Marco şablonunun scriptleri (Google Maps API satırı çıkarıldı; harita iframe ile eklenecek) -->
+  <script src="js/vendor/jquery-2.2.4.min.js"></script>
+  <script src="js/popper.min.js"></script>
+  <script src="js/vendor/bootstrap.min.js"></script>
+  <script src="js/jquery-ui.js"></script>
+  <script src="js/easing.min.js"></script>
+  <script src="js/hoverIntent.js"></script>
+  <script src="js/superfish.min.js"></script>
+  <script src="js/jquery.ajaxchimp.min.js"></script>
+  <script src="js/jquery.magnific-popup.min.js"></script>
+  <script src="js/jquery.nice-select.min.js"></script>
+  <script src="js/owl.carousel.min.js"></script>
+  <script src="js/isotope.pkgd.min.js"></script>
+  <!-- layout.js, main.js'ten ÖNCE gelmeli (mobil menü header'dan kopyalanıyor) -->
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/formlar.js"></script>
+  <script>
+    // İletişim bilgileri tek yerden (layout.js -> SITE) gelir
+    document.getElementById("iletisim-bilgi").innerHTML = `
+      <li><i class="fa fa-map-marker" aria-hidden="true"></i> ${SITE.address}</li>
+      <li><i class="fa fa-phone" aria-hidden="true"></i> <a href="tel:${SITE.phone.replace(/\s/g, "")}">${SITE.phone}</a></li>
+      <li><i class="fa fa-envelope" aria-hidden="true"></i> <a href="mailto:${SITE.email}">${SITE.email}</a></li>`;
+    iletisimFormu();
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ana Sayfa | Lokma Bistro</title>
+  <meta name="description" content="Lokma Bistro - restoran, kafe ve online rezervasyon">
+
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap">
+  <!-- Marco şablonunun stilleri -->
+  <link rel="stylesheet" href="css/linearicons.css">
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <link rel="stylesheet" href="css/magnific-popup.css">
+  <link rel="stylesheet" href="css/jquery-ui.css">
+  <link rel="stylesheet" href="css/nice-select.css">
+  <link rel="stylesheet" href="css/animate.min.css">
+  <link rel="stylesheet" href="css/owl.carousel.css">
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Bizim özelleştirmelerimiz: her zaman en sonda kalmalı -->
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body data-page="index">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- İSTER: En az 3 öğeli, otomatik ilerleyen ve tıklanabilir slider -> urun-detay.html?id=...
+         İçi boş: slaytları js/anasayfa.js, data.js'teki ürünlerden oluşturur. -->
+    <section class="hero-slider owl-carousel" id="slider" aria-label="Öne çıkan ürünler"></section>
+    <!-- İSTER: En az 5 duyuru, tıklanınca modal, 'Daha Fazla' butonu -> duyurular.html -->
+    <section class="section-gap" id="kampanyalar">
+      <div class="container">
+        <div class="row d-flex justify-content-center">
+          <div class="menu-content pb-70 col-lg-8">
+            <div class="title text-center">
+              <h1 class="mb-10">Kampanyalar &amp; Duyurular</h1>
+              <p>Lokma Bistro'daki fırsatları ve yenilikleri kaçırmayın.</p>
+            </div>
+          </div>
+        </div>
+        <div class="row" id="duyuru-listesi"></div>
+        <div class="text-center mt-4"><a href="duyurular.html" class="primary-btn text-uppercase">Daha Fazla</a></div>
+      </div>
+    </section>
+    <!-- id="menu": şablonun main.js'i Isotope filtresini bu id'yi görünce başlatır -->
+    <section class="menu-area section-gap" id="menu" aria-labelledby="one-cikan-baslik">
+      <div class="container">
+        <div class="row d-flex justify-content-center">
+          <div class="menu-content pb-70 col-lg-8">
+            <div class="title text-center">
+              <h1 class="mb-10" id="one-cikan-baslik">Öne Çıkan Lezzetler</h1>
+              <p>Şefimizin bu ay önerdikleri.</p>
+            </div>
+          </div>
+        </div>
+        <!-- İçleri js/anasayfa.js (renderOneCikanlar) tarafından doldurulur -->
+        <ul class="filter-wrap filters col-lg-12 no-padding" id="one-cikan-filtre" aria-label="Kategoriye göre filtrele"></ul>
+        <div class="filters-content">
+          <div class="row grid" id="one-cikan-liste"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Marco şablonunun scriptleri (Google Maps API satırı çıkarıldı; harita iframe ile eklenecek) -->
+  <script src="js/vendor/jquery-2.2.4.min.js"></script>
+  <script src="js/popper.min.js"></script>
+  <script src="js/vendor/bootstrap.min.js"></script>
+  <script src="js/jquery-ui.js"></script>
+  <script src="js/easing.min.js"></script>
+  <script src="js/hoverIntent.js"></script>
+  <script src="js/superfish.min.js"></script>
+  <script src="js/jquery.ajaxchimp.min.js"></script>
+  <script src="js/jquery.magnific-popup.min.js"></script>
+  <script src="js/jquery.nice-select.min.js"></script>
+  <script src="js/owl.carousel.min.js"></script>
+  <script src="js/isotope.pkgd.min.js"></script>
+  <!-- layout.js, main.js'ten ÖNCE gelmeli (mobil menü header'dan kopyalanıyor) -->
+  <script src="js/layout.js"></script>
+  <!-- Bizim veri ve ana sayfa kodlarımız -->
+  <script src="js/data.js"></script>
+  <script src="js/duyuru.js"></script>
+  <script src="js/anasayfa.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
